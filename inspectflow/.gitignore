@@ -1,0 +1,12 @@
+node_modules/
+.env
+uploads/
+.DS_Store
+
+#Python
+vision/__pycache__/
+vision/.venv/
+*.pyc
+
+#Large local video sources
+videos/*.mp4

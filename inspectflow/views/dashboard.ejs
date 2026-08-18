@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        InspectFlow | <%= title %>
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/css/main.css"
+    >
+
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                IF
+            </div>
+            <div>
+                <h1>
+                    InspectFlow
+                </h1>
+                <span>
+                    Vision Inspection System
+                </span>
+            </div>
+        </div>
+
+        <nav>
+            <a
+                href="/dashboard"
+                class="active"
+            >
+                Dashboard
+            </a>
+            <a href="/stations">
+                Inspection Stations
+            </a>
+            <a href="/inspections">
+                Inspection History
+            </a>
+            <a href="/events">
+                System Events
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System Operational
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="section-label">
+                    PRODUCTION MONITORING
+                </p>
+
+                <h2>
+                    Real-Time Inspection Dashboard
+                </h2>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                LIVE
+            </div>
+        </header>
+
+        <section class="metrics">
+            <article class="metric-card">
+                <span>
+                    Total Inspections
+                </span>
+
+                <strong id="total-inspections">
+                    0
+                </strong>
+
+                <small>
+                    Current production session
+                </small>
+            </article>
+
+            <article class="metric-card">
+                <span>
+                    Passed
+                </span>
+
+                <strong id="passed-inspections">
+                    0
+                </strong>
+
+                <small>
+                    Within inspection limits
+                </small>
+            </article>
+
+            <article class="metric-card">
+                <span>
+                    Failed
+                </span>
+
+                <strong id="failed-inspections">
+                    0
+                </strong>
+
+                <small>
+                    Requires review
+                </small>
+
+            </article>
+
+            <article class="metric-card">
+                <span>
+                    Active Stations
+                </span>
+
+                <strong>
+                    4
+                </strong>
+
+                <small>
+                    4 of 4 connected
+                </small>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        MACHINE VISION
+                    </p>
+
+                    <h3>
+                        Inspection Stations
+                    </h3>
+                </div>
+            </div>
+
+            <div class="station-grid">
+                <article class="station-card">
+                    <div class="station-header">
+                        <div>
+                            <small>
+                                STATION
+                            </small>
+
+                            <h4>
+                                CAM-01
+                            </h4>
+                        </div>
+                        <span class="online">
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <div class="camera-placeholder">
+                        CAMERA FEED 01
+                    </div>
+
+                    <div class="inspection-result">
+                        <span>
+                            Current Result
+                        </span>
+
+                        <strong>
+                            MONITORING
+                        </strong>
+                    </div>
+                </article>
+
+                <article class="station-card">
+                    <div class="station-header">
+                        <div>
+                            <small>
+                                STATION
+                            </small>
+
+                            <h4>
+                                CAM-02
+                            </h4>
+                        </div>
+                        <span class="online">
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <div class="camera-placeholder">
+                        CAMERA FEED 02
+                    </div>
+
+                    <div class="inspection-result">
+                        <span>
+                            Current Result
+                        </span>
+
+                        <strong>
+                            MONITORING
+                        </strong>
+                    </div>
+                </article>
+
+                <article class="station-card">
+                    <div class="station-header">
+                        <div>
+                            <small>
+                                STATION
+                            </small>
+
+                            <h4>
+                                CAM-03
+                            </h4>
+                        </div>
+
+                        <span class="online">
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <div class="camera-placeholder">
+                        CAMERA FEED 03
+                    </div>
+
+                    <div class="inspection-result">
+                        <span>
+                            Current Result
+                        </span>
+
+                        <strong>
+                            MONITORING
+                        </strong>
+                    </div>
+                </article>
+
+                <article class="station-card">
+                    <div class="station-header">
+                        <div>
+                            <small>
+                                STATION
+                            </small>
+
+                            <h4>
+                                CAM-04
+                            </h4>
+                        </div>
+
+                        <span class="online">
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <div class="camera-placeholder">
+                        CAMERA FEED 04
+                    </div>
+
+                    <div class="inspection-result">
+                        <span>
+                            Current Result
+                        </span>
+
+                        <strong>
+                            MONITORING
+                        </strong>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        QUALITY CONTROL
+                    </p>
+
+                    <h3>
+                        Live Inspection Results
+                    </h3>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Station
+                            </th>
+
+                            <th>
+                                Part ID
+                            </th>
+
+                            <th>
+                                Result
+                            </th>
+
+                            <th>
+                                Score
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inspection-table">
+                        <tr>
+                            <td colspan="5">
+                                Waiting for inspection data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/dashboard.js"></script>
+
+</body>
+</html>
