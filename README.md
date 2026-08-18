@@ -21,20 +21,6 @@ Server-Sent Events.
 - Application-level error handling
 - Multi-page Express/EJS architecture
 
-## struct
-inspectflow/
-│
-├── README.md
-├── CHANGELOG.md
-├── .coderabbit.yaml
-│
-├── docs/
-│   ├── architecture.md
-│   ├── data-flow.md
-│   ├── vision-pipeline.md
-│   ├── api.md
-│   ├── database.md
-│   ├── testing.md
 │   └── interview-notes.md
 │
 └── ...
