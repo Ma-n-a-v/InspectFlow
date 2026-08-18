@@ -1,1 +1,65 @@
-<h1>Inspection Stations</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        InspectFlow | <%= title %>
+    </title>
+    <link
+        rel="stylesheet"
+        href="/css/main.css"
+    >
+</head>
+<body>
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="section-label">
+                    MACHINE VISION
+                </p>
+                <h2>
+                    Inspection Stations
+                </h2>
+            </div>
+        </header>
+        <section class="section">
+            <div class="station-grid">
+                <% stations.forEach(station => { %>
+                    <article class="station-card">
+                        <div class="station-header">
+                            <div>
+                                <small>
+                                    <%= station.location %>
+                                </small>
+
+                                <h4>
+                                    <%= station.code %>
+                                </h4>
+                            </div>
+
+                            <span class="online">
+                                <%= station.status %>
+                            </span>
+                        </div>
+                        <div class="camera-placeholder">
+                            <%= station.videoSource %>
+                        </div>
+                        <div class="inspection-result">
+                            <span>
+                                <%= station.name %>
+                            </span>
+                            <strong>
+                                MONITORING
+                            </strong>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

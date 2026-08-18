@@ -7,6 +7,13 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+require("dotenv").config();
+const connectDatabase = require("./config/database");
+
+const seedStations = require("./services/seedStations");
+
+const stationRoutes = require("./routes/stationRoutes");
+
 //----
 // Express configuration starts from here:
 //----
@@ -16,6 +23,8 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+
+app.use("/stations", stationRoutes);
 
 //----
 // Routes configuration starts from here:
@@ -27,12 +36,6 @@ app.get("/", (req, res) => {
 app.get("/dashboard", (req, res) => {
   res.render("dashboard", {
     title: "Production Dashboard",
-  });
-});
-
-app.get("/stations", (req, res) => {
-  res.render("stations", {
-    title: "Inspection Stations",
   });
 });
 
@@ -64,6 +67,27 @@ io.on("connection", (socket) => {
 // Starting the server
 //----
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
-  console.log(`Inspectflow is running on http://localhost:${PORT}`);
-});
+
+async function startServer() {
+    try {
+        await connectDatabase();
+
+        await seedStations();
+
+        server.listen(PORT, () => {
+            console.log(
+                `InspectFlow running at http://localhost:${PORT}`
+            );
+        });
+
+    } catch (error) {
+        console.error(
+            "Failed to start InspectFlow:",
+            error
+        );
+
+        process.exit(1);
+    }
+}
+
+startServer();
