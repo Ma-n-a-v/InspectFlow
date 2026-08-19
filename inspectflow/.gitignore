@@ -10,3 +10,7 @@ vision/.venv/
 
 #Large local video sources
 videos/*.mp4
+!videos/camera01.mp4
+!videos/camera02.mp4
+!videos/camera03.mp4
+!videos/camera04.mp4
