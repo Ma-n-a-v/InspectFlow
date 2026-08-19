@@ -1,3 +1,28 @@
+## InspectFlow
+**Real time Manufacturing Monitor Platform**
+InspectFlow is a full-stack manufacturing monitoring application designed to simulate how machine-vision systems can monitor production activity across multiple camera stations in real time.
+
+The system processes video feeds through a Python and OpenCV vision service, analyzes visual activity, and communicates inspection results to a Node.js and Express backend. Live inspection data is synchronized with connected operator dashboards using Socket.IO, while Server-Sent Events (SSE) deliver operational events such as production state changes, vision-service failures, and system notifications.
+
+MongoDB provides persistent storage for inspection records, station configuration, and system events, allowing operators to review historical production activity alongside live monitoring data.
+
+The application currently supports four simulated inspection stations and provides a manufacturing-style operator interface for live camera monitoring, inspection history, station status, operational events, and simulation control.
+
+## Core Functionalities
+- Multi-camera production monitoring using recorded manufacturing video feeds
+- Python and OpenCV-based visual activity analysis
+- Flask-based machine vision service
+- Node.js and Express application backend
+- Real-time inspection updates using Socket.IO
+- Server-Sent Events for operational alerts and system events
+- MongoDB persistence for inspection history and system events
+- Production state detection including RUNNING, LOW_ACTIVITY, WARNING, and STOPPED states
+- Multi-client state synchronization
+- Start and stop simulation controls
+- Persistent inspection and event history
+- Application-level error handling and vision-service failure detection
+- Manufacturing focused monitoring dashboard
+- 
 ## System Architecture
 
 ```mermaid
