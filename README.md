@@ -1,3 +1,4 @@
+Checkout the live project: https://inspectflow-main.onrender.com/dashboard
 ## InspectFlow
 **Real time Manufacturing Monitor Platform**
 InspectFlow is a full-stack manufacturing monitoring application designed to simulate how machine-vision systems can monitor production activity across multiple camera stations in real time.
