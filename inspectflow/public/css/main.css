@@ -401,3 +401,69 @@ tbody td {
     }
 
 }
+
+.camera-feed {
+    position: relative;
+
+    background: #101820;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+}
+
+.camera-feed video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.camera-overlay {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    padding: 6px 10px;
+
+    background: rgba(15, 24, 32, 0.85);
+
+    color: white;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.result-badge {
+    display: inline-block;
+    padding: 5px 9px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+.result-badge.pass {
+    background: #e7f5ed;
+    color: #24734b;
+}
+
+.result-badge.fail {
+    background: #fbeaea;
+    color: #b13a3a;
+}
+
+.result-pass {
+    color: #24734b !important;
+}
+
+.result-fail {
+    color: #b13a3a !important;
+}

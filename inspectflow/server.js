@@ -14,6 +14,8 @@ const seedStations = require("./services/seedStations");
 
 const stationRoutes = require("./routes/stationRoutes");
 
+const createInspectionSimulator = require("./services/inspectionSimulator");
+
 //----
 // Express configuration starts from here:
 //----
@@ -23,6 +25,10 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+app.use(
+    "/videos",
+    express.static(path.join(__dirname, "videos"))
+);
 
 app.use("/stations", stationRoutes);
 
@@ -73,6 +79,8 @@ async function startServer() {
         await connectDatabase();
 
         await seedStations();
+
+        createInspectionSimulator(io);
 
         server.listen(PORT, () => {
             console.log(
