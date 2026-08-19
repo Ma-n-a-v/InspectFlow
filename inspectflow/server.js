@@ -16,6 +16,18 @@ const stationRoutes = require("./routes/stationRoutes");
 
 const createInspectionSimulator = require("./services/inspectionSimulator");
 
+const dashboardRoutes = require("./routes/dashboardRoutes");
+
+const simulatorRoutes = require("./routes/simulatorRoutes");
+
+const eventRoutes = require("./routes/eventRoutes");
+
+const SystemEvent = require("./models/SystemEvent");
+
+const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
+
+const inspectionRoutes = require("./routes/inspectionRoutes");
+
 //----
 // Express configuration starts from here:
 //----
@@ -32,6 +44,11 @@ app.use(
 
 app.use("/stations", stationRoutes);
 
+app.use("/dashboard", dashboardRoutes);
+
+app.use("/api/simulator", simulatorRoutes);
+
+app.use("/inspections", inspectionRoutes);
 //----
 // Routes configuration starts from here:
 //----
@@ -39,23 +56,37 @@ app.get("/", (req, res) => {
   res.redirect("/dashboard");
 }); 
 
-app.get("/dashboard", (req, res) => {
-  res.render("dashboard", {
-    title: "Production Dashboard",
-  });
-});
+app.get(
+    "/events",
+    async (req, res, next) => {
+        try {
+            const events =
+                await SystemEvent.find()
+                    .populate("station")
+                    .sort({
+                        createdAt: -1
+                    })
+                    .limit(50);
+            res.render(
+                "events",
+                {
+                    title:
+                        "System Events",
+                    events
+                }
+            );
+        } catch (error) {
+            next(error);
+        }
+    }
+);
 
-app.get("/inspections", (req, res) => {
-  res.render("inspections", {
-    title: "Inspection History",
-  });
-});
+app.use("/events", eventRoutes);
 
-app.get("/events", (req, res) => {
-  res.render("events", {
-    title: "System Events",
-  });
-});
+app.use(notFoundHandler);
+
+app.use(errorHandler);
+
 
 //----
 // Socket.IO configuration starts from here:
@@ -69,6 +100,8 @@ io.on("connection", (socket) => {
   });
 });
 
+app.set("io", io);
+
 //----
 // Starting the server
 //----
@@ -80,7 +113,7 @@ async function startServer() {
 
         await seedStations();
 
-        createInspectionSimulator(io);
+        //createInspectionSimulator(io);
 
         server.listen(PORT, () => {
             console.log(

@@ -15,6 +15,45 @@
     >
 </head>
 <body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                IF
+            </div>
+            <div>
+                <h1>
+                    InspectFlow
+                </h1>
+                <span>
+                    Vision Inspection System
+                </span>
+            </div>
+        </div>
+        <nav>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a
+                href="/stations"
+                class="active"
+            >
+                Inspection Stations
+            </a>
+
+            <a href="/inspections">
+                Inspection History
+            </a>
+
+            <a href="/events">
+                System Events
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System Operational
+        </div>
+    </aside>
     <main class="main-content">
         <header class="topbar">
             <div>
@@ -25,41 +64,159 @@
                     Inspection Stations
                 </h2>
             </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                MONITORING
+            </div>
         </header>
         <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        PRODUCTION CAMERAS
+                    </p>
+                    <h3>
+                        Configured Inspection Stations
+                    </h3>
+                </div>
+            </div>
             <div class="station-grid">
-                <% stations.forEach(station => { %>
-                    <article class="station-card">
-                        <div class="station-header">
-                            <div>
-                                <small>
-                                    <%= station.location %>
-                                </small>
-
-                                <h4>
-                                    <%= station.code %>
-                                </h4>
+                <% if (!stations || stations.length === 0) { %>
+                    <p>
+                        No inspection stations configured.
+                    </p>
+                <% } else { %>
+                    <% stations.forEach(station => { %>
+                        <article class="station-card">
+                            <div class="station-header">
+                                <div>
+                                    <small>
+                                        <%= station.location %>
+                                    </small>
+                                    <h4>
+                                        <%= station.code %>
+                                    </h4>
+                                </div>
+                                <span
+                                    class="
+                                        station-operational-status
+                                        <%= station.status === 'ONLINE'
+                                            ? 'online'
+                                            : '' %>
+                                    "
+                                >
+                                    <%= station.status %>
+                                </span>
                             </div>
-
-                            <span class="online">
-                                <%= station.status %>
-                            </span>
-                        </div>
-                        <div class="camera-placeholder">
-                            <%= station.videoSource %>
-                        </div>
-                        <div class="inspection-result">
-                            <span>
-                                <%= station.name %>
-                            </span>
-                            <strong>
-                                MONITORING
-                            </strong>
-                        </div>
-                    </article>
-                <% }) %>
+                            <div class="camera-feed">
+                                <video
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="metadata"
+                                    data-station="<%= station.code %>"
+                                >
+                                    <source
+                                        src="/videos/<%= station.videoSource %>"
+                                        type="video/mp4"
+                                    >
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="camera-overlay">
+                                    <%= station.code %>
+                                </div>
+                            </div>
+                            <div class="inspection-result">
+                                <div class="status-block">
+                                    <span class="status-label">
+                                        Vision Status
+                                    </span>
+                                    <strong
+                                        class="station-status status-stopped"
+                                        data-station="<%= station.code %>"
+                                    >
+                                        STOPPED
+                                    </strong>
+                                </div>
+                                <div class="station-metrics">
+                                    <div>
+                                        <span>
+                                            Activity Score
+                                        </span>
+                                        <strong
+                                            class="station-score"
+                                            data-station="<%= station.code %>"
+                                        >
+                                            0%
+                                        </strong>
+                                    </div>
+                                    <div>
+                                        <span>
+                                            Raw Motion
+                                        </span>
+                                        <strong
+                                            class="station-motion"
+                                            data-station="<%= station.code %>"
+                                        >
+                                            0.00%
+                                        </strong>
+                                    </div>
+                                    <div>
+                                        <span>
+                                            Last Update
+                                        </span>
+                                        <strong
+                                            class="station-updated"
+                                            data-station="<%= station.code %>"
+                                        >
+                                            --
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="station-details">
+                                <div>
+                                    <span>
+                                        Station Name
+                                    </span>
+                                    <strong>
+                                        <%= station.name %>
+                                    </strong>
+                                </div>
+                                <div>
+                                    <span>
+                                        Production Area
+                                    </span>
+                                    <strong>
+                                        <%= station.location %>
+                                    </strong>
+                                </div>
+                                <div>
+                                    <span>
+                                        Video Source
+                                    </span>
+                                    <strong>
+                                        <%= station.videoSource %>
+                                    </strong>
+                                </div>
+                                <div>
+                                    <span>
+                                        Monitoring
+                                    </span>
+                                    <strong>
+                                        <%= station.monitoringEnabled
+                                            ? "ENABLED"
+                                            : "DISABLED" %>
+                                    </strong>
+                                </div>
+                            </div>
+                        </article>
+                    <% }) %>
+                <% } %>
             </div>
         </section>
     </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/stations.js"></script>
 </body>
 </html>

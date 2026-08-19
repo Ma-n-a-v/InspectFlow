@@ -1,8 +1,25 @@
 const socket = io();
 
-let total = 0;
-let passed = 0;
-let failed = 0;
+let total =
+    Number(
+        document.getElementById(
+            "total-inspections"
+        ).textContent
+    ) || 0;
+
+let passed =
+    Number(
+        document.getElementById(
+            "passed-inspections"
+        ).textContent
+    ) || 0;
+
+let failed =
+    Number(
+        document.getElementById(
+            "failed-inspections"
+        ).textContent
+    ) || 0;
 
 const totalElement =
     document.getElementById(
@@ -112,46 +129,191 @@ socket.on(
         }
 
 
-        updateStationResult(
-            inspection
+        updateStationResult(inspection);
+    }
+);
+
+
+function updateStationResult(inspection) {
+
+    const station = inspection.station;
+
+    const statusElement =
+        document.querySelector(
+            `.station-status[data-station="${station}"]`
+        );
+
+    const scoreElement =
+        document.querySelector(
+            `.station-score[data-station="${station}"]`
+        );
+
+    const motionElement =
+        document.querySelector(
+            `.station-motion[data-station="${station}"]`
+        );
+
+    const updatedElement =
+        document.querySelector(
+            `.station-updated[data-station="${station}"]`
+        );
+
+    if (!statusElement) {
+        return;
+    }
+
+    const status =
+        inspection.result ||
+        "UNKNOWN";
+
+    statusElement.textContent = status;
+
+    statusElement.className = `station-status status-${status.toLowerCase()}`;
+
+    scoreElement.textContent = `${inspection.confidence ?? 0}%`;
+
+    motionElement.textContent = `${inspection.rawMotion ?? 0}%`;
+
+    updatedElement.textContent =
+        new Date(
+            inspection.timestamp
+        ).toLocaleTimeString();
+}
+
+const startButton =
+    document.getElementById(
+        "start-simulation"
+    );
+
+const stopButton =
+    document.getElementById(
+        "stop-simulation"
+    );
+
+const simulationStatus =
+    document.getElementById(
+        "simulation-status"
+    );
+
+
+function updateSimulationUI(
+    running
+) {
+    simulationStatus.textContent =
+        running
+            ? "RUNNING"
+            : "STOPPED";
+
+    startButton.disabled =
+        running;
+
+    stopButton.disabled =
+        !running;
+}
+
+function updateCameraPlayback(running) {
+    const cameraFeeds =
+        document.querySelectorAll(
+            ".camera-feed"
+        );
+    cameraFeeds.forEach((feed) => {
+        const video =
+            feed.querySelector("video");
+        feed.classList.toggle(
+            "camera-offline",
+            !running
+        );
+        if (running) {
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+    });
+}
+
+async function loadSimulationStatus() {
+    try {
+        const response =
+            await fetch(
+                "/api/simulator/status"
+            );
+
+        const data =
+            await response.json();
+
+        updateSimulationUI(
+            data.running
+        );
+
+        updateCameraPlayback(
+            data.running
+        );
+
+    } catch (error) {
+        console.error(
+            "Unable to read simulator status",
+            error
+        );
+    }
+}
+
+
+startButton.addEventListener(
+    "click",
+    async () => {
+
+        const response =
+            await fetch(
+                "/api/simulator/start",
+                {
+                    method: "POST"
+                }
+            );
+
+        const data =
+            await response.json();
+
+        updateSimulationUI(
+            data.running
         );
     }
 );
 
 
-function updateStationResult(
-    inspection
-) {
+stopButton.addEventListener(
+    "click",
+    async () => {
 
-    const cards =
-        document.querySelectorAll(
-            ".station-card"
+        const response =
+            await fetch(
+                "/api/simulator/stop",
+                {
+                    method: "POST"
+                }
+            );
+
+        const data =
+            await response.json();
+
+        updateSimulationUI(
+            data.running
+        );
+    }
+);
+
+
+socket.on(
+    "simulationStatus",
+    (data) => {
+        updateSimulationUI(
+            data.running
         );
 
-    cards.forEach((card) => {
+        updateCameraPlayback(
+            data.running
+        );
+    }
+);
 
-        const stationCode =
-            card.querySelector("h4")
-                ?.textContent
-                .trim();
 
-        if (
-            stationCode ===
-            inspection.station
-        ) {
-
-            const result =
-                card.querySelector(
-                    ".inspection-result strong"
-                );
-
-            result.textContent =
-                `${inspection.result} · ${inspection.confidence}%`;
-
-            result.className =
-                inspection.result === "PASS"
-                    ? "result-pass"
-                    : "result-fail";
-        }
-    });
-}
+loadSimulationStatus();

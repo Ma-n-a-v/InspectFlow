@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        InspectFlow | <%= title %>
+    </title>
+    <link
+        rel="stylesheet"
+        href="/css/main.css"
+    >
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                IF
+            </div>
+            <div>
+                <h1>
+                    InspectFlow
+                </h1>
+                <span>
+                    Vision Inspection System
+                </span>
+            </div>
+        </div>
+        <nav>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+            <a href="/stations">
+                Inspection Stations
+            </a>
+            <a href="/inspections">
+                Inspection History
+            </a>
+            <a href="/events">
+                System Events
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <section class="error-page">
+            <p class="section-label">
+                SYSTEM RESPONSE
+            </p>
+            <h1>
+                <%= status %>
+            </h1>
+            <h2>
+                Something went wrong
+            </h2>
+            <p>
+                <%= message %>
+            </p>
+            <a
+                href="/dashboard"
+                class="error-home"
+            >
+                Return to Dashboard
+            </a>
+        </section>
+    </main>
+</body>
+</html>

@@ -74,6 +74,35 @@
             </div>
         </header>
 
+        <section class="simulation-controls">
+            <div>
+                <p class="section-label">
+                    INSPECTION CONTROL
+                </p>
+                <h3>
+                    Production Simulation
+                </h3>
+            </div>
+            <div class="simulation-actions">
+                <span id="simulation-status">
+                    STOPPED
+                </span>
+                <button
+                    id="start-simulation"
+                    type="button"
+                >
+                    Start Simulation
+                </button>
+                <button
+                    id="stop-simulation"
+                    type="button"
+                    disabled
+                >
+                    Stop Simulation
+                </button>
+            </div>
+        </section>
+
         <section class="metrics">
             <article class="metric-card">
                 <span>
@@ -81,7 +110,7 @@
                 </span>
 
                 <strong id="total-inspections">
-                    0
+                    <%= total %>
                 </strong>
 
                 <small>
@@ -95,7 +124,7 @@
                 </span>
 
                 <strong id="passed-inspections">
-                    0
+                    <%= passed %>
                 </strong>
 
                 <small>
@@ -109,7 +138,7 @@
                 </span>
 
                 <strong id="failed-inspections">
-                    0
+                    <%= failed %>
                 </strong>
 
                 <small>
@@ -165,7 +194,6 @@
 
                     <div class="camera-feed">
                         <video
-                            autoplay
                             muted
                             loop
                             playsinline
@@ -181,13 +209,52 @@
                     </div>
                     
                     <div class="inspection-result">
-                        <span>
-                            Current Result
-                        </span>
-
-                        <strong>
-                            MONITORING
-                        </strong>
+                        <div class="status-block">
+                            <span class="status-label">
+                                Status
+                            </span>
+                            <strong
+                                class="station-status"
+                                data-station="CAM-01"
+                            >
+                                STOPPED
+                            </strong>
+                        </div>
+                        <div class="station-metrics">
+                            <div>
+                                <span>
+                                    Activity Score
+                                </span>
+                                <strong
+                                    class="station-score"
+                                    data-station="CAM-01"
+                                >
+                                    0%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Raw Motion
+                                </span>
+                                <strong
+                                    class="station-motion"
+                                    data-station="CAM-01"
+                                >
+                                    0.00%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Last Update
+                                </span>
+                                <strong
+                                    class="station-updated"
+                                    data-station="CAM-01"
+                                >
+                                    --
+                                </strong>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
@@ -209,7 +276,6 @@
 
                     <div class="camera-feed">
                         <video
-                            autoplay
                             muted
                             loop
                             playsinline
@@ -226,13 +292,52 @@
                     </div>
 
                     <div class="inspection-result">
-                        <span>
-                            Current Result
-                        </span>
-
-                        <strong>
-                            MONITORING
-                        </strong>
+                        <div class="status-block">
+                            <span class="status-label">
+                                Status
+                            </span>
+                            <strong
+                                class="station-status"
+                                data-station="CAM-02"
+                            >
+                                STOPPED
+                            </strong>
+                        </div>
+                        <div class="station-metrics">
+                            <div>
+                                <span>
+                                    Activity Score
+                                </span>
+                                <strong
+                                    class="station-score"
+                                    data-station="CAM-02"
+                                >
+                                    0%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Raw Motion
+                                </span>
+                                <strong
+                                    class="station-motion"
+                                    data-station="CAM-02"
+                                >
+                                    0.00%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Last Update
+                                </span>
+                                <strong
+                                    class="station-updated"
+                                    data-station="CAM-02"
+                                >
+                                    --
+                                </strong>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
@@ -255,7 +360,6 @@
 
                     <div class="camera-feed">
                         <video
-                            autoplay
                             muted
                             loop
                             playsinline
@@ -272,13 +376,52 @@
                     </div>
 
                     <div class="inspection-result">
-                        <span>
-                            Current Result
-                        </span>
-
-                        <strong>
-                            MONITORING
-                        </strong>
+                        <div class="status-block">
+                            <span class="status-label">
+                                Status
+                            </span>
+                            <strong
+                                class="station-status"
+                                data-station="CAM-03"
+                            >
+                                STOPPED
+                            </strong>
+                        </div>
+                        <div class="station-metrics">
+                            <div>
+                                <span>
+                                    Activity Score
+                                </span>
+                                <strong
+                                    class="station-score"
+                                    data-station="CAM-03"
+                                >
+                                    0%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Raw Motion
+                                </span>
+                                <strong
+                                    class="station-motion"
+                                    data-station="CAM-03"
+                                >
+                                    0.00%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Last Update
+                                </span>
+                                <strong
+                                    class="station-updated"
+                                    data-station="CAM-03"
+                                >
+                                    --
+                                </strong>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
@@ -301,7 +444,6 @@
 
                     <div class="camera-feed">
                         <video
-                            autoplay
                             muted
                             loop
                             playsinline
@@ -318,13 +460,52 @@
                     </div>
 
                     <div class="inspection-result">
-                        <span>
-                            Current Result
-                        </span>
-
-                        <strong>
-                            MONITORING
-                        </strong>
+                        <div class="status-block">
+                            <span class="status-label">
+                                Status
+                            </span>
+                            <strong
+                                class="station-status"
+                                data-station="CAM-04"
+                            >
+                                STOPPED
+                            </strong>
+                        </div>
+                        <div class="station-metrics">
+                            <div>
+                                <span>
+                                    Activity Score
+                                </span>
+                                <strong
+                                    class="station-score"
+                                    data-station="CAM-04"
+                                >
+                                    0%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Raw Motion
+                                </span>
+                                <strong
+                                    class="station-motion"
+                                    data-station="CAM-04"
+                                >
+                                    0.00%
+                                </strong>
+                            </div>
+                            <div>
+                                <span>
+                                    Last Update
+                                </span>
+                                <strong
+                                    class="station-updated"
+                                    data-station="CAM-04"
+                                >
+                                    --
+                                </strong>
+                            </div>
+                        </div>
                     </div>
 
                 </article>
@@ -371,11 +552,57 @@
                     </thead>
 
                     <tbody id="inspection-table">
-                        <tr>
-                            <td colspan="5">
-                                Waiting for inspection data...
-                            </td>
-                        </tr>
+                        <% if (
+                            recentInspections.length === 0
+                        ) { %>
+                            <tr>
+                                <td colspan="5">
+                                    Waiting for inspection data...
+                                </td>
+                            </tr>
+                        <% } else { %>
+                            <% recentInspections.forEach(
+                                inspection => {
+                            %>
+                                <tr>
+                                    <td>
+                                        <%=
+                                            new Date(
+                                                inspection.createdAt
+                                            )
+                                            .toLocaleTimeString()
+                                        %>
+                                    </td>
+
+                                    <td>
+                                        <%=
+                                            inspection.station
+                                                ?.code ||
+                                            "Unknown"
+                                        %>
+                                    </td>
+
+                                    <td>
+                                        <%= inspection.partId %>
+                                    </td>
+
+                                    <td>
+                                        <span
+                                            class="
+                                                result-badge
+                                                <%= inspection.result.toLowerCase() %>
+                                            "
+                                        >
+                                            <%= inspection.result %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <%= inspection.confidence %>%
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
                     </tbody>
                 </table>
             </div>

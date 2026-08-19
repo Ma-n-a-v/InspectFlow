@@ -1,1 +1,134 @@
-<h1>System Events</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        InspectFlow | <%= title %>
+    </title>
+    <link
+        rel="stylesheet"
+        href="/css/main.css"
+    >
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                IF
+            </div>
+
+            <div>
+                <h1>
+                    InspectFlow
+                </h1>
+                <span>
+                    Vision Inspection System
+                </span>
+            </div>
+        </div>
+        <nav>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+            <a href="/stations">
+                Inspection Stations
+            </a>
+            <a href="/inspections">
+                Inspection History
+            </a>
+            <a
+                href="/events"
+                class="active"
+            >
+                System Events
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="section-label">
+                    OPERATIONS
+                </p>
+
+                <h2>
+                    Live System Events
+                </h2>
+            </div>
+
+            <div
+                class="system-status"
+                id="event-connection"
+            >
+                <span
+                    class="status-dot"
+                ></span>
+                CONNECTING
+            </div>
+        </header>
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        SERVER-SENT EVENTS
+                    </p>
+
+                    <h3>
+                        Operations Event Stream
+                    </h3>
+                </div>
+            </div>
+
+            <div
+                id="event-stream"
+                class="event-stream"
+            >
+                <% if (events.length === 0) { %>
+                    <div class="event-empty">
+                        Waiting for system events...
+                    </div>
+                <% } else { %>
+                    <% events.forEach(event => { %>
+                        <div
+                            class="
+                                system-event
+                                event-<%= event.level.toLowerCase() %>
+                            "
+                        >
+                            <div class="event-time">
+                                <%=
+                                    new Date(
+                                        event.createdAt
+                                    )
+                                    .toLocaleTimeString()
+                                %>
+                            </div>
+                            <div class="event-level">
+                                <%= event.level %>
+                            </div>
+                            <div class="event-station">
+                                <%=
+                                    event.station
+                                        ?.code
+                                    ||
+                                    "SYSTEM"
+                                %>
+                            </div>
+                            <div class="event-message">
+                                <%= event.message %>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } %>
+            </div>
+        </section>
+    </main>
+    <script
+        src="/js/events.js"
+    ></script>
+</body>
+</html>

@@ -1,1 +1,164 @@
-<h1>Inspection History</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        InspectFlow | <%= title %>
+    </title>
+    <link
+        rel="stylesheet"
+        href="/css/main.css"
+    >
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                IF
+            </div>
+            <div>
+                <h1>
+                    InspectFlow
+                </h1>
+                <span>
+                    Vision Inspection System
+                </span>
+            </div>
+        </div>
+        <nav>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+            <a href="/stations">
+                Inspection Stations
+            </a>
+            <a
+                href="/inspections"
+                class="active"
+            >
+                Inspection History
+            </a>
+
+            <a href="/events">
+                System Events
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="section-label">
+                    QUALITY CONTROL
+                </p>
+                <h2>
+                    Inspection History
+                </h2>
+            </div>
+        </header>
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        STORED RESULTS
+                    </p>
+                    <h3>
+                        Recent Inspections
+                    </h3>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                Time
+                            </th>
+                            <th>
+                                Station
+                            </th>
+                            <th>
+                                Part ID
+                            </th>
+                            <th>
+                                Result
+                            </th>
+                            <th>
+                                Score
+                            </th>
+                            <th>
+                                Details
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (
+                            inspections.length === 0
+                        ) { %>
+                            <tr>
+                                <td colspan="6">
+                                    No inspection records found.
+                                </td>
+                            </tr>
+                        <% } else { %>
+                            <% inspections.forEach(
+                                inspection => {
+                            %>
+                                <tr>
+                                    <td>
+                                        <%=
+                                            new Date(
+                                                inspection.createdAt
+                                            )
+                                            .toLocaleString()
+                                        %>
+                                    </td>
+                                    <td>
+                                        <%=
+                                            inspection.station
+                                                ?.code
+                                            ||
+                                            "Unknown"
+                                        %>
+                                    </td>
+                                    <td>
+                                        <%= inspection.partId %>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="
+                                                result-badge
+                                                <%= inspection.result.toLowerCase() %>
+                                            "
+                                        >
+                                            <%= inspection.result %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <%= inspection.confidence %>%
+                                    </td>
+                                    <td>
+                                        <%=
+                                            inspection.reason
+                                            ||
+                                            "No details"
+                                        %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <script>
+            setTimeout(() => {
+                window.location.reload();
+            }, 30000);
+        </script>
+    </main>
+</body>
+</html>
